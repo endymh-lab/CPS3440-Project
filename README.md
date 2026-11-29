@@ -1,6 +1,6 @@
 # NVDA Max-Profit Analyzer
 
-**CPS 3440 Analysis of Algorithms, Fall 2026, New Jersey City University**
+**CPS 3440 Analysis of Algorithms, Fall 2026, Kean University**
 
 We analyze historical NVIDIA (NVDA) stock prices to find the best day to buy and the best day to sell, using three algorithms of different speeds. We then benchmark how each one scales as the data grows. This project is analysis of past prices, **not price prediction**.
 
