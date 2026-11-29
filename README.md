@@ -103,7 +103,7 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 https://clockwork808.github.io/CPS3440-Project/
 
 ## 14. Technical paper
-TODO: link to the paper in `docs/`
+[Technical Paper](https://docs.google.com/document/d/16dvy70OwHwC66WcvTrFoWJc0eR_nz1vH/edit#heading=h.n00eluhk4ynv)
 
 ## 15. Presentation
 [Google Slides presentation](https://docs.google.com/presentation/d/1rM4b4HYKq6ne0tCXuWrXCAXHIAWELuxF/edit?slide=id.p1#slide=id.p1)
