@@ -8,9 +8,11 @@ We analyze historical NVIDIA (NVDA) stock prices to find the best day to buy and
 Given a list of daily closing prices, which single buy day and later sell day would have produced the largest profit? This is equivalent to the maximum-subarray problem on the daily price changes. We compare a slow baseline, a divide-and-conquer approach, and a linear-time approach to show how algorithm choice affects speed on real financial data.
 
 ## 2. Screenshot / visualization
-TODO: add `figures/runtime.png` (runtime vs. input size) and a price chart with the best buy/sell window highlighted.
+TODO: after running the benchmarks, commit `figures/runtime.png` and add it here:
 
-![Runtime vs input size](figures/runtime.png)
+`![Runtime vs input size](figures/runtime.png)`
+
+Also add a screenshot of the website demo.
 
 ## 3. Dataset and source
 - **Source:** [Nvidia Historical Stock Data (Kaggle)](https://www.kaggle.com/datasets/acarmehmet/nvidia-historical-stock-data)
@@ -48,7 +50,17 @@ TODO: paste the table from `results/benchmark_results.csv` and summarize whether
 ## 7. Technologies used
 Python 3, pandas, matplotlib, pytest, yfinance (optional), GitHub, GitHub Pages.
 
-## 8. How to run the project
+## 8. Installation instructions
+```bash
+git clone https://github.com/Clockwork808/CPS3440-Project.git
+cd CPS3440-Project
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+Then download the dataset from Kaggle and save it as `data/NVDA.csv`.
+
+## 9. How to run the project
 ```bash
 # Find the best buy/sell window with all three algorithms
 python -m src.cli --csv data/NVDA.csv --start 2015-01-01 --end 2020-12-31
@@ -57,13 +69,13 @@ python -m src.cli --csv data/NVDA.csv --start 2015-01-01 --end 2020-12-31
 python benchmarks/run_benchmarks.py --csv data/NVDA.csv
 ```
 
-## 9. Testing instructions
+## 10. Testing instructions
 ```bash
 python -m pytest tests/
 ```
 The tests check known examples, no-profit cases, and that all three algorithms agree on random data.
 
-## 10. Project structure
+## 11. Project structure
 ```
 src/algorithms/   brute_force.py, divide_conquer.py, kadane.py
 src/              data_loader.py, cli.py
@@ -76,7 +88,7 @@ presentation/     slides
 index.html        GitHub Pages website
 ```
 
-## 11. Contributors and their roles
+## 12. Contributors and their roles
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 
 | Member | Role |
@@ -85,13 +97,13 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 | Name 2 | Brute force algorithm and tests |
 | Name 3 | Divide-and-conquer algorithm and tests |
 | Name 4 | Kadane algorithm and tests |
-| Name 5 | Benchmarks, charts, and website |
+| Endy Hernandez | Benchmarks, charts, and website |
 
-## 12. GitHub Pages website
-TODO: add the link once Pages is published.
+## 13. GitHub Pages website
+https://clockwork808.github.io/CPS3440-Project/
 
-## 13. Technical paper
+## 14. Technical paper
 TODO: link to the paper in `docs/`
 
-## 14. Presentation
-(https://docs.google.com/presentation/d/1rM4b4HYKq6ne0tCXuWrXCAXHIAWELuxF/edit?slide=id.p1#slide=id.p1)
+## 15. Presentation
+[Google Slides presentation](https://docs.google.com/presentation/d/1rM4b4HYKq6ne0tCXuWrXCAXHIAWELuxF/edit?slide=id.p1#slide=id.p1)
