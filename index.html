@@ -4,8 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NVDA Max-Profit Analyzer: CPS 3440 Algorithm Project</title>
-<meta name="description" content="Three algorithms, one question: when was the best time to buy and sell NVIDIA? Benchmarked on 25 years of real data.">
-
+<meta name="description" content="Three algorithms, one question: when was the best time to buy and sell NVIDIA? Benchmarked on real historical data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4EF; --card:#FFFFFF; --ink:#16202B; --muted:#55616C; --rule:#CBD3CC;
+  --green:#3F7D1A; --hi:#D9EDB8; --loss:#B3402F;
+  --head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10171D;--card:#18222B;--ink:#E7EDE9;--muted:#9AA8B0;--rule:#2C3A44;--green:#8CC84B;--hi:#2A3D1C;--loss:#E57F6D}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.7 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:14px 20px;font:500 .95rem var(--head);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--green)}
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:2rem;margin-bottom:16px}
+p{max-width:68ch;margin:0 0 14px}
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);max-width:16ch;letter-spacing:-.02em}
+.hero .lead{font-size:1.2rem;margin-top:18px;color:var(--muted)}
+.demo{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px}
+.demo svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;font:500 .95rem var(--head)}
+.controls input[type=range]{flex:1;min-width:160px;accent-color:var(--green)}
+button{font:500 .95rem var(--head);background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:8px 14px;cursor:pointer}
+.answer{display:flex;flex-wrap:wrap;gap:8px 28px;margin:12px 0 4px;font:500 1rem var(--head)}
+.answer b{color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:12px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--head);font-weight:700}
+td.num{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bar{height:10px;background:var(--green);border-radius:2px;min-width:2px}
+.bar.slow{background:var(--loss)}
+.note{color:var(--muted);font-size:.9rem}
+dl{margin:0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 24px}
+dt{font:700 1rem var(--head)}
+dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr}}
+.algo{border-left:4px solid var(--green);padding:2px 0 2px 16px;margin:0 0 22px}
+.algo h3{font-size:1.25rem;margin-bottom:4px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--hi);padding:1px 5px;border-radius:3px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+</style>
 </head>
 <body>
 
@@ -18,27 +71,12 @@
 <header class="hero" id="home"><div class="wrap">
   <h1>When was the best time to buy and sell NVIDIA?</h1>
   <p class="lead">We answer it three ways, from a slow O(n²) search to a single O(n) pass, and measure how much the difference matters as the data grows. This is analysis of past prices, not prediction.</p>
-
-  <div class="demo" id="demo">
-    <div class="controls">
-      <label for="n">Days of prices: <output id="nOut">250</output></label>
-      <input id="n" type="range" min="30" max="2000" step="10" value="250">
-      <button id="reroll" type="button">New sample</button>
-    </div>
-    <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Price line with the best buy and sell window highlighted"></svg>
-    <div class="answer" id="answer" aria-live="polite"></div>
-    <div class="scroll"><table>
-      <thead><tr><th>Algorithm</th><th>Steps for this input</th><th>Relative size (log scale)</th></tr></thead>
-      <tbody id="ops"></tbody>
-    </table></div>
-    <p class="note">Demo uses simulated prices so it runs in your browser. Final results below come from real NVDA data.</p>
-  </div>
 </div></header>
 
 <section id="problem"><div class="wrap">
   <h2>The problem</h2>
   <p>Given a list of daily prices, which single buy day and later sell day would have made the most money? Investors, analysts, and risk teams ask versions of this question constantly, and the data gets huge quickly.</p>
-  <p>The same problem is a classic: it reduces to finding the maximum subarray of daily price changes. We also summarize how daily returns are distributed.</p>
+  <p>The same problem is a classic: it reduces to finding the maximum subarray of daily price changes.</p>
 </div></section>
 
 <section id="dataset"><div class="wrap">
@@ -92,8 +130,27 @@
       <tr><td>1,000,000</td><td>pending</td><td>pending</td><td>pending</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Add the runtime chart from <code>figures/</code> here: <code>&lt;img src="figures/runtime.png" alt="Runtime vs input size"&gt;</code></p>
+  <!-- When figures/runtime.png is committed, add: <img src="figures/runtime.png" alt="Runtime vs input size" style="max-width:100%"> -->
   <p>Did measurements match theory? TODO: summarize after benchmarking.</p>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2>Demo</h2>
+  <p>Drag the slider to change the number of days and watch the best buy and sell window update. The table shows roughly how many steps each algorithm needs for that input.</p>
+  <div class="demo">
+    <div class="controls">
+      <label for="n">Days of prices: <output id="nOut">250</output></label>
+      <input id="n" type="range" min="30" max="2000" step="10" value="250">
+      <button id="reroll" type="button">New sample</button>
+    </div>
+    <svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Price line with the best buy and sell window highlighted"></svg>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Algorithm</th><th>Steps for this input</th><th>Relative size (log scale)</th></tr></thead>
+      <tbody id="ops"></tbody>
+    </table></div>
+    <p class="note">This demo uses simulated prices so it runs in your browser. Our real results come from NVDA data.</p>
+  </div>
 </div></section>
 
 <section id="tech"><div class="wrap">
@@ -104,23 +161,85 @@
 <section id="team"><div class="wrap">
   <h2>Team</h2>
   <dl>
-    <dt>Name 1</dt><dd>Data loading, cleaning, and dataset documentation</dd>
-    <dt>Name 2</dt><dd>Brute force algorithm and tests</dd>
-    <dt>Name 3</dt><dd>Divide-and-conquer algorithm and tests</dd>
-    <dt>Name 4</dt><dd>Kadane algorithm and tests</dd>
     <dt>Endy Hernandez</dt><dd>Benchmarks, charts, and this website</dd>
+    <dt>Name </dt><dd>Data loading, cleaning, and dataset documentation</dd>
+    <dt>Name </dt><dd>Brute force algorithm and tests</dd>
+    <dt>Name </dt><dd>Divide-and-conquer algorithm and tests</dd>
+    <dt>Name </dt><dd>Kadane algorithm and tests</dd>
   </dl>
-  <p class="note">Replace with real names and the contributions listed in CONTRIBUTIONS.md.</p>
+  <p class="note">Replace the placeholder names and match the contributions listed in CONTRIBUTIONS.md.</p>
 </div></section>
 
 <section id="resources"><div class="wrap">
   <h2>Resources</h2>
-  <p><a href="https://github.com/YOUR-ORG/CPS3440-Project">GitHub repository</a><br>
+  <!-- Replace REPO-URL and SLIDES-URL with the real links -->
+  <p><a href="REPO-URL">GitHub repository</a><br>
   <a href="docs/paper.pdf">Technical paper</a><br>
-  <a href="presentation/slides.pdf">Presentation slides</a></p>
+  <a href="SLIDES-URL">Presentation slides (Google Slides)</a></p>
 </div></section>
 
 <footer><div class="wrap">CPS 3440, Analysis of Algorithms, Fall 2026, Kean University.</div></footer>
 
+<script>
+(function(){
+  var seed = 7;
+  function rng(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+
+  function makePrices(n){
+    var p = [20]; for (var i = 1; i < n; i++){ p.push(Math.max(1, p[i-1] * (1 + (rng() - 0.48) * 0.06))); } return p;
+  }
+  function kadane(p){
+    var best = 0, bi = 0, bj = 0, cur = 0, ci = 0;
+    for (var i = 1; i < p.length; i++){
+      var d = p[i] - p[i-1];
+      if (cur <= 0){ cur = d; ci = i - 1; } else { cur += d; }
+      if (cur > best){ best = cur; bi = ci; bj = i; }
+    }
+    return {buy: bi, sell: bj, profit: best};
+  }
+
+  var nIn = document.getElementById('n'), nOut = document.getElementById('nOut');
+  var svg = document.getElementById('chart'), ans = document.getElementById('answer'), ops = document.getElementById('ops');
+
+  function fmt(x){ return Math.round(x).toLocaleString('en-US'); }
+
+  function draw(){
+    var n = +nIn.value; nOut.textContent = n;
+    var p = makePrices(n), r = kadane(p);
+    var W = 900, H = 300, pad = 10;
+    var lo = Math.min.apply(null, p), hi = Math.max.apply(null, p);
+    function x(i){ return pad + i * (W - 2*pad) / (n - 1); }
+    function y(v){ return H - pad - (v - lo) * (H - 2*pad) / (hi - lo || 1); }
+    var pts = p.map(function(v, i){ return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+    var s = '';
+    if (r.profit > 0){
+      s += '<rect x="' + x(r.buy) + '" y="0" width="' + Math.max(2, x(r.sell) - x(r.buy)) + '" height="' + H + '" fill="var(--hi)"/>';
+    }
+    s += '<polyline points="' + pts + '" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>';
+    if (r.profit > 0){
+      s += '<circle cx="' + x(r.buy) + '" cy="' + y(p[r.buy]) + '" r="6" fill="var(--green)"/>';
+      s += '<circle cx="' + x(r.sell) + '" cy="' + y(p[r.sell]) + '" r="6" fill="var(--loss)"/>';
+    }
+    svg.innerHTML = s;
+    ans.innerHTML = '<span>Buy on day <b>' + r.buy + '</b> at $' + p[r.buy].toFixed(2) + '</span>' +
+                    '<span>Sell on day <b>' + r.sell + '</b> at $' + p[r.sell].toFixed(2) + '</span>' +
+                    '<span>Profit per share <b>$' + r.profit.toFixed(2) + '</b></span>';
+    var rows = [
+      ['Brute force, O(n²)', n * (n - 1) / 2, true],
+      ['Divide and conquer, O(n log n)', n * Math.log2(n), false],
+      ['Kadane, O(n)', n, false]
+    ];
+    var maxLog = Math.log10(rows[0][1]);
+    ops.innerHTML = rows.map(function(row){
+      var w = Math.max(3, 100 * Math.log10(Math.max(row[1], 1)) / maxLog);
+      return '<tr><td>' + row[0] + '</td><td class="num">' + fmt(row[1]) + '</td><td><div class="bar' + (row[2] ? ' slow' : '') + '" style="width:' + w + '%"></div></td></tr>';
+    }).join('');
+  }
+  nIn.addEventListener('input', draw);
+  document.getElementById('reroll').addEventListener('click', function(){ seed = Math.floor(Math.random() * 1e9); draw(); });
+  draw();
+})();
+</script>
 </body>
 </html>
