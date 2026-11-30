@@ -93,11 +93,12 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 
 | Member | Role |
 |---|---|
-| Name 1 | Data loading and cleaning |
-| Name 2 | Brute force algorithm and tests |
-| Name 3 | Divide-and-conquer algorithm and tests |
-| Name 4 | Kadane algorithm and tests |
 | Endy Hernandez | Benchmarks, charts, and website |
+| Mohamed Mahmoud | Slides, Technical Paper |
+| David Mantilla | Slides,Brute force algorithm |
+| Kyron Nicome | Slides, Divide-and-conquer algorithm |
+| Angelo Ebersole |  |
+
 
 ## 13. GitHub Pages website
 https://clockwork808.github.io/CPS3440-Project/
