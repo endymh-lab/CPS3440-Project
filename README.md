@@ -41,10 +41,10 @@ Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,00
 
 | Input size | Brute force | Divide and conquer | Kadane |
 |---|---|---|---|
-| 1,000 | 16.123 | 1.128 | 0.061 |
-| 10,000 | 1,801.496 | 14.234 | 0.750 |
-| 100,000 | skipped | 156.057 | 10.357 |
-| 1,000,000 | skipped | 1,726.171 | 61.525 |
+| 1,000 | 16.123 ms | 1.128 ms | 0.061 ms |
+| 10,000 | 1,801.496 ms (about 1.8 s) | 14.234 ms | 0.750 ms |
+| 100,000 | skipped (would take hours) | 156.057 ms | 10.357 ms |
+| 1,000,000 | skipped (would take hours) | 1,726.171 ms (about 1.7 s) | 61.525 ms |
 
 **Environment:** Python 3.12.3, one core of an Intel Xeon 2.10 GHz, Linux cloud container.
 
