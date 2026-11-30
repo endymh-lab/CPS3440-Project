@@ -8,19 +8,18 @@ We analyze historical NVIDIA (NVDA) stock prices to find the best day to buy and
 Given a list of daily closing prices, which single buy day and later sell day would have produced the largest profit? This is equivalent to the maximum-subarray problem on the daily price changes. We compare a slow baseline, a divide-and-conquer approach, and a linear-time approach to show how algorithm choice affects speed on real financial data.
 
 ## 2. Screenshot / visualization
-TODO: after running the benchmarks, commit `figures/runtime.png` and add it here:
+![Runtime vs input size](figures/runtime.png)
 
-`![Runtime vs input size](figures/runtime.png)`
-
-Also add a screenshot of the website demo.
+Live website with an interactive demo: https://endymh-lab.github.io/CPS3440-Project/
 
 ## 3. Dataset and source
 - **Source:** [Nvidia Historical Stock Data (Kaggle)](https://www.kaggle.com/datasets/acarmehmet/nvidia-historical-stock-data)
-- **Records and date range:** TODO
-- **Fields used:** Date, Close
-- **Preprocessing:** sorted by date; rows with a missing date or price removed. TODO: add anything else.
-- **Larger test sizes (100K, 1M rows):** TODO: explain how these were made.
-- **Limitations and license:** TODO: copy the license from the Kaggle page.
+- **Records and date range:** 6,290 trading days, October 21, 1999 to October 21, 2024
+- **Fields used:** Date and Close. The file also has Open, High, Low, and Volume, which we do not use. Prices appear to be split-adjusted.
+- **Preprocessing:** sorted by date, converted prices to numbers, and removed rows with a missing date or price. We found no missing values and no duplicate dates, so no rows were removed.
+- **Larger test sizes (100K, 1M rows):** the file has only 6,290 rows, so for the 100,000 and 1,000,000 row timing tests we extended the series by repeating NVDA's real daily price changes end to end. This is used only for timing, not for the buy/sell analysis.
+- **Limitations:** the data ends in October 2024 and covers a single stock that rose over the period.
+- **License:** see the license listed on the Kaggle dataset page.
 - The CSV is not committed. Download it from Kaggle and save it as `data/NVDA.csv`.
 
 ## 4. Algorithms implemented
@@ -38,21 +37,35 @@ All three are written by us, with no library shortcuts. Each returns `(buy_index
 | Kadane | O(n) | O(1) |
 
 ## 6. Major experimental results
-TODO: paste the table from `results/benchmark_results.csv` and summarize whether measurements matched the theory.
+Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,000 rows because it would take hours. Raw numbers are in `results/benchmark_results.csv`.
 
 | Input size | Brute force | Divide and conquer | Kadane |
 |---|---|---|---|
-| 1,000 | | | |
-| 10,000 | | | |
-| 100,000 | | | |
-| 1,000,000 | | | |
+| 1,000 | 16.123 | 1.128 | 0.061 |
+| 10,000 | 1,801.496 | 14.234 | 0.750 |
+| 100,000 | skipped | 156.057 | 10.357 |
+| 1,000,000 | skipped | 1,726.171 | 61.525 |
+
+**Environment:** Python 3.12.3, one core of an Intel Xeon 2.10 GHz, Linux cloud container.
+
+**Did measurements match theory?** Largely, yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 112x longer, close to the 100x predicted for O(n²). Divide and conquer grew about 11x per 10x step, as expected for O(n log n). Kadane grew about 12x to 14x for the first two steps, consistent with O(n), but only about 6x from 100,000 to 1,000,000 rows, likely due to measurement noise and caching effects. At 10,000 rows Kadane was about 2,400x faster than brute force and divide and conquer about 127x faster. At 1,000,000 rows Kadane was about 28x faster than divide and conquer.
+
+**Best buy/sell window by period** (all three algorithms agree on the profit):
+
+| Period | Days | Buy | Sell | Profit per share |
+|---|---|---|---|---|
+| 1999 to 2010 | 2,817 | Oct 28, 1999 at $0.04 | Oct 17, 2007 at $0.91 | $0.87 |
+| 2011 to 2020 | 2,517 | Nov 16, 2012 at $0.26 | Nov 6, 2020 at $14.52 | $14.26 |
+| 2021 to 2024 | 956 | Oct 14, 2022 at $11.22 | Oct 21, 2024 at $143.71 | $132.49 |
+
+This is analysis of past data, not investment advice or a prediction.
 
 ## 7. Technologies used
 Python 3, pandas, matplotlib, pytest, yfinance (optional), GitHub, GitHub Pages.
 
 ## 8. Installation instructions
 ```bash
-git clone https://github.com/Clockwork808/CPS3440-Project.git
+git clone https://github.com/endymh-lab/CPS3440-Project.git
 cd CPS3440-Project
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -93,15 +106,14 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 
 | Member | Role |
 |---|---|
-| Endy Hernandez | Benchmarks, charts, and website |
+| Endy Hernandez | Benchmarking, charts, and website |
 | Mohamed Mahmoud | Technical paper and presentation slides |
 | David Mantilla | Brute force algorithm, tests, and presentation slides |
-| Kyron Nicome | Divide-and-conquer algorithm, tests, and presentation slides|
-| Angelo Ebersole | Presentation slides  |
-
+| Kyron Nicome | Divide-and-conquer algorithm, tests, and presentation slides |
+| Angelo Ebersole | Presentation slides |
 
 ## 13. GitHub Pages website
-https://clockwork808.github.io/CPS3440-Project/
+https://endymh-lab.github.io/CPS3440-Project/
 
 ## 14. Technical paper
 [Technical Paper](https://docs.google.com/document/d/16dvy70OwHwC66WcvTrFoWJc0eR_nz1vH/edit#heading=h.n00eluhk4ynv)
