@@ -82,14 +82,14 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
 <section id="dataset"><div class="wrap">
   <h2>Dataset</h2>
   <dl>
-    <dt>Source</dt><dd><a href="https://www.kaggle.com/datasets/acarmehmet/nvidia-historical-stock-data">Nvidia Historical Stock Data on Kaggle</a></dd>
-    <dt>What it is</dt><dd>Daily NVIDIA (NVDA) prices covering about 25 years.</dd>
-    <dt>Rows</dt><dd>TODO: exact count</dd>
-    <dt>Fields used</dt><dd>TODO: date, close (and others we use)</dd>
-    <dt>Cleaning</dt><dd>TODO: missing days, bad rows, how we handled them</dd>
-    <dt>Larger test sizes</dt><dd>TODO: how we reached 100,000 and 1,000,000 rows</dd>
-    <dt>License</dt><dd>TODO: copy from the Kaggle page</dd>
-  </dl>
+  <dt>Source</dt><dd><a href="https://www.kaggle.com/datasets/acarmehmet/nvidia-historical-stock-data">Nvidia Historical Stock Data on Kaggle</a></dd>
+  <dt>What it is</dt><dd>Daily NVIDIA (NVDA) stock prices covering about 25 years, one row per trading day.</dd>
+  <dt>Rows</dt><dd>ROW-COUNT trading days, from START-DATE to END-DATE</dd>
+  <dt>Fields used</dt><dd>Date and closing price (Close). Other columns, such as volume, are not used.</dd>
+  <dt>Cleaning</dt><dd>Sorted by date, converted prices to numbers, and removed any rows with a missing date or price. MISSING-ROWS-NOTE</dd>
+  <dt>Larger test sizes</dt><dd>The file has only about 6,000 trading days. For the 100,000 and 1,000,000 row tests, we extended the series by repeating NVDA's real daily price changes end to end. This is used only for timing, not for the buy/sell analysis.</dd>
+  <dt>License</dt><dd>LICENSE-TEXT (see the Kaggle page)</dd>
+</dl>
 </div></section>
 
 <section id="solution"><div class="wrap">
