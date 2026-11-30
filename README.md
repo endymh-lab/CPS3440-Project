@@ -41,14 +41,13 @@ Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,00
 
 | Input size | Brute force | Divide and conquer | Kadane |
 |---|---|---|---|
-| 1,000 | 16.123 ms | 1.128 ms | 0.061 ms |
-| 10,000 | 1,801.496 ms (about 1.8 s) | 14.234 ms | 0.750 ms |
-| 100,000 | skipped (would take hours) | 156.057 ms | 10.357 ms |
-| 1,000,000 | skipped (would take hours) | 1,726.171 ms (about 1.7 s) | 61.525 ms |
-
+| 1,000 | 18.731 ms | 1.695 ms | 0.077 ms |
+| 10,000 | 1,941.513 ms (about 1.9 s) | 17.170 ms | 0.673 ms |
+| 100,000 | skipped (would take hours) | 153.941 ms | 6.847 ms |
+| 1,000,000 | skipped (would take hours) | 1,579.708 ms (about 1.6 s) | 71.096 ms |
 **Environment:** Python 3.12.3, one core of an Intel Xeon 2.10 GHz, Linux cloud container.
 
-**Did measurements match theory?** Largely, yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 112x longer, close to the 100x predicted for O(n²). Divide and conquer grew about 11x per 10x step, as expected for O(n log n). Kadane grew about 12x to 14x for the first two steps, consistent with O(n), but only about 6x from 100,000 to 1,000,000 rows, likely due to measurement noise and caching effects. At 10,000 rows Kadane was about 2,400x faster than brute force and divide and conquer about 127x faster. At 1,000,000 rows Kadane was about 28x faster than divide and conquer.
+**Did measurements match theory?** Yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 104x longer, close to the 100x predicted for O(n²). Divide and conquer and Kadane each grew about 9x to 10x per 10x step, consistent with O(n log n) and O(n). A second full run gave the same pattern. At 10,000 rows Kadane was about 2,900x faster than brute force and divide and conquer about 113x faster. At 1,000,000 rows Kadane was about 22x faster than divide and conquer.
 
 **Best buy/sell window by period** (all three algorithms agree on the profit):
 
