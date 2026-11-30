@@ -45,6 +45,7 @@ Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,00
 | 10,000 | 1,941.513 ms (about 1.9 s) | 17.170 ms | 0.673 ms |
 | 100,000 | skipped (would take hours) | 153.941 ms | 6.847 ms |
 | 1,000,000 | skipped (would take hours) | 1,579.708 ms (about 1.6 s) | 71.096 ms |
+
 **Environment:** Python 3.12.3, one core of an Intel Xeon 2.10 GHz, Linux cloud container.
 
 **Did measurements match theory?** Yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 104x longer, close to the 100x predicted for O(n²). Divide and conquer and Kadane each grew about 9x to 10x per 10x step, consistent with O(n log n) and O(n). A second full run gave the same pattern. At 10,000 rows Kadane was about 2,900x faster than brute force and divide and conquer about 113x faster. At 1,000,000 rows Kadane was about 22x faster than divide and conquer.
