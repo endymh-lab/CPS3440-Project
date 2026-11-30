@@ -94,10 +94,10 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the full breakdown.
 | Member | Role |
 |---|---|
 | Endy Hernandez | Benchmarks, charts, and website |
-| Mohamed Mahmoud | Slides, Technical Paper |
-| David Mantilla | Slides,Brute force algorithm |
-| Kyron Nicome | Slides, Divide-and-conquer algorithm |
-| Angelo Ebersole |  |
+| Mohamed Mahmoud | Technical paper and presentation slides |
+| David Mantilla | Brute force algorithm, tests, and presentation slides |
+| Kyron Nicome | Divide-and-conquer algorithm, tests, and presentation slides|
+| Angelo Ebersole | Presentation slides  |
 
 
 ## 13. GitHub Pages website
