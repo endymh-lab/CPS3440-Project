@@ -21,11 +21,13 @@ from src.data_loader import extend_to, load_prices  # noqa: E402
 SIZES = [1_000, 10_000, 100_000, 1_000_000]
 BRUTE_FORCE_MAX = 10_000
 TRIALS = 5
+# Small inputs finish in microseconds and are noisy, so repeat them more.
+TRIALS_BY_SIZE = {1_000: 31, 10_000: 11}
 
 
 def time_one(fn, prices):
     runs = []
-    for _ in range(TRIALS):
+    for _ in range(TRIALS_BY_SIZE.get(len(prices), TRIALS)):
         t0 = time.perf_counter()
         fn(prices)
         runs.append(time.perf_counter() - t0)
