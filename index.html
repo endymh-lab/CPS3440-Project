@@ -123,22 +123,22 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
 
 <section id="results"><div class="wrap">
   <h2>Results</h2>
-  <p>Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,000 rows because it would take hours.</p>
+  <p>Median runtime in milliseconds (31 trials at 1,000 rows, 11 at 10,000, and 5 at larger sizes). Brute force is skipped above 10,000 rows because it would take hours.</p>
   <div class="scroll"><table>
     <thead><tr><th>Input size</th><th>Brute force</th><th>Divide and conquer</th><th>Kadane</th></tr></thead>
     <tbody>
-      <tr><td>1,000</td><td class="num">16.123</td><td class="num">1.128</td><td class="num">0.061</td></tr>
-      <tr><td>10,000</td><td class="num">1,801.496</td><td class="num">14.234</td><td class="num">0.750</td></tr>
-      <tr><td>100,000</td><td>skipped</td><td class="num">156.057</td><td class="num">10.357</td></tr>
-      <tr><td>1,000,000</td><td>skipped</td><td class="num">1,726.171</td><td class="num">61.525</td></tr>
+      <tr><td>1,000</td><td class="num">18.731</td><td class="num">1.695</td><td class="num">0.077</td></tr>
+      <tr><td>10,000</td><td class="num">1,941.513</td><td class="num">17.170</td><td class="num">0.673</td></tr>
+      <tr><td>100,000</td><td>skipped</td><td class="num">153.941</td><td class="num">6.847</td></tr>
+      <tr><td>1,000,000</td><td>skipped</td><td class="num">1,579.708</td><td class="num">71.096</td></tr>
     </tbody>
   </table></div>
   <img class="chart" src="figures/runtime.png" alt="Runtime versus input size for the three algorithms, on log scales">
   <p class="note">Measured with Python 3.12.3 on one core of an Intel Xeon 2.10 GHz in a Linux cloud container. The 100,000 and 1,000,000 row inputs are built from real NVDA daily changes (see Dataset).</p>
 
   <h3 class="sub">Did measurements match theory?</h3>
-  <p>Largely, yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 112x longer, close to the 100x predicted for O(n²). Divide and conquer grew about 11x per 10x step, as expected for O(n log n). Kadane grew about 12x to 14x for the first two steps, consistent with O(n), but only about 6x from 100,000 to 1,000,000 rows, which is likely due to measurement noise and caching effects.</p>
-  <p>At 10,000 rows, Kadane was about 2,400x faster than brute force and divide and conquer about 127x faster. At 1,000,000 rows, Kadane was about 28x faster than divide and conquer.</p>
+  <p>Yes. When the input grew 10x (1,000 to 10,000 rows), brute force took about 104x longer, close to the 100x predicted for O(n²). Divide and conquer and Kadane each grew about 9x to 10x per 10x step, consistent with O(n log n) and O(n) (the log factor is too small to see at these sizes). A second full run gave the same pattern, with brute force growing about 110x and the others about 8x to 11x.</p>
+  <p>At 10,000 rows, Kadane was about 2,900x faster than brute force and divide and conquer about 113x faster. At 1,000,000 rows, Kadane was about 22x faster than divide and conquer.</p>
 
   <h3 class="sub">Best buy and sell window by period</h3>
   <p>Over the full 25 years the answer is simply to buy at the start and sell at the end, since NVDA rose throughout. Splitting the data into periods is more informative. All three algorithms agree on the profit.</p>
