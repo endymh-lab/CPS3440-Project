@@ -119,4 +119,4 @@ https://endymh-lab.github.io/CPS3440-Project/
 [Technical Paper](https://docs.google.com/document/d/16dvy70OwHwC66WcvTrFoWJc0eR_nz1vH/edit#heading=h.n00eluhk4ynv)
 
 ## 15. Presentation
-[Google Slides presentation](https://docs.google.com/presentation/d/1jgYg4nUSTYwdirQOm-qw8AJJJ3b4cUoBsCsx2uanaYk/edit?usp=sharing)
+[Google Slides presentation](https://docs.google.com/presentation/d/1-qLrUBhJOpceYA2mbPuqe6b_4sgt162WnjzhhkP3CZ4/edit?usp=sharing)
