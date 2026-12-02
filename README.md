@@ -61,7 +61,7 @@ Median runtime in milliseconds over 5 trials. Brute force is skipped above 10,00
 This is analysis of past data, not investment advice or a prediction.
 
 ## 7. Technologies used
-Python 3, pandas, matplotlib, pytest, yfinance (optional), GitHub, GitHub Pages.
+Python, JavaScript, HTML, CSS, pandas, matplotlib, pytest, GitHub, GitHub Pages.
 
 ## 8. Installation instructions
 ```bash
