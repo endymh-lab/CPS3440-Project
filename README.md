@@ -1,4 +1,4 @@
-# NVDA Max-Profit Analyzer
+# NVIDIA Max-Profit Analyzer
 
 **CPS 3440 Analysis of Algorithms, Fall 2026, Kean University**
 
